@@ -1,0 +1,13 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.4",
+  "Category": "Games",
+  "Description": "EXCESSELER Stage 001 movement prototype",
+  "Modules": [
+    {
+      "Name": "EXCESSELER",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ]
+}

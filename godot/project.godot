@@ -1,0 +1,31 @@
+; EXCESSELER Stage 002 - Godot 4
+config_version=5
+
+[application]
+config/name="EXCESSELER - Exploration Prototype"
+run/main_scene="res://scenes/exploration.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/window_width_override=1600
+window/size/window_height_override=900
+window/stretch/aspect="keep"
+window/stretch/mode="canvas_items"
+
+[input]
+move_forward={"deadzone": 0.5, "events": [Object(InputEventKey,"physical_keycode":87)]}
+move_back={"deadzone": 0.5, "events": [Object(InputEventKey,"physical_keycode":83)]}
+move_left={"deadzone": 0.5, "events": [Object(InputEventKey,"physical_keycode":65)]}
+move_right={"deadzone": 0.5, "events": [Object(InputEventKey,"physical_keycode":68)]}
+run={"deadzone": 0.5, "events": [Object(InputEventKey,"physical_keycode":4194325)]}
+jump={"deadzone": 0.5, "events": [Object(InputEventKey,"physical_keycode":32)]}
+interact={"deadzone": 0.5, "events": [Object(InputEventKey,"physical_keycode":69)]}
+
+slide={"deadzone": 0.5, "events": [Object(InputEventKey,"physical_keycode":4194326)]}
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false
