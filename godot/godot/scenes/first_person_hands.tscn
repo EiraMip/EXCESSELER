@@ -1,0 +1,99 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/hands/first_person_hands.gd" id="rig"]
+[ext_resource type="Texture2D" path="res://assets/hands/handup.png" id="hand"]
+[ext_resource type="Texture2D" path="res://assets/hands/handuprun.png" id="roll_hand"]
+
+[ext_resource type="Shader" path="res://scripts/hands/hand_artwork.gdshader" id="art_shader"]
+
+[sub_resource type="ShaderMaterial" id="right_material"]
+render_priority = 120
+shader = ExtResource("art_shader")
+shader_parameter/artwork = ExtResource("hand")
+
+[sub_resource type="ShaderMaterial" id="left_material"]
+render_priority = 120
+shader = ExtResource("art_shader")
+shader_parameter/artwork = ExtResource("hand")
+shader_parameter/mirrored = true
+
+[sub_resource type="ShaderMaterial" id="right_roll_material"]
+render_priority = 121
+shader = ExtResource("art_shader")
+shader_parameter/artwork = ExtResource("roll_hand")
+
+[sub_resource type="ShaderMaterial" id="left_roll_material"]
+render_priority = 121
+shader = ExtResource("art_shader")
+shader_parameter/artwork = ExtResource("roll_hand")
+shader_parameter/mirrored = true
+
+[sub_resource type="QuadMesh" id="hand_mesh"]
+size = Vector2(0.68, 0.68)
+
+[sub_resource type="QuadMesh" id="roll_mesh"]
+size = Vector2(0.78, 0.78)
+
+[sub_resource type="StandardMaterial3D" id="limb_material"]
+shading_mode = 0
+albedo_color = Color(0.84, 0.83, 0.86, 1)
+
+[sub_resource type="CylinderMesh" id="leg_mesh"]
+material = SubResource("limb_material")
+top_radius = 0.082
+bottom_radius = 0.038
+height = 0.57
+radial_segments = 7
+
+[node name="FirstPersonHands" type="Node3D"]
+script = ExtResource("rig")
+
+[node name="LeftHand" type="Node3D" parent="."]
+position = Vector3(-0.76, -0.27, -0.8)
+
+[node name="Artwork" type="MeshInstance3D" parent="LeftHand"]
+position = Vector3(0, -0.09, 0)
+layers = 524288
+cast_shadow = 0
+mesh = SubResource("hand_mesh")
+material_override = SubResource("left_material")
+
+[node name="RollArtwork" type="MeshInstance3D" parent="LeftHand"]
+visible = false
+position = Vector3(-0.02, 0, 0)
+layers = 524288
+cast_shadow = 0
+mesh = SubResource("roll_mesh")
+material_override = SubResource("left_roll_material")
+
+[node name="GripAnchor" type="Marker3D" parent="LeftHand"]
+position = Vector3(0.27, 0.06, 0)
+
+[node name="RightHand" type="Node3D" parent="."]
+position = Vector3(0.76, -0.27, -0.8)
+
+[node name="Artwork" type="MeshInstance3D" parent="RightHand"]
+position = Vector3(0, -0.09, 0)
+layers = 524288
+cast_shadow = 0
+mesh = SubResource("hand_mesh")
+material_override = SubResource("right_material")
+
+[node name="RollArtwork" type="MeshInstance3D" parent="RightHand"]
+visible = false
+position = Vector3(0.02, 0, 0)
+layers = 524288
+cast_shadow = 0
+mesh = SubResource("roll_mesh")
+material_override = SubResource("right_roll_material")
+
+[node name="GripAnchor" type="Marker3D" parent="RightHand"]
+position = Vector3(-0.27, 0.06, 0)
+
+[node name="BrakeLeg" type="MeshInstance3D" parent="."]
+visible = false
+position = Vector3(0.17, -0.70, -0.52)
+rotation = Vector3(1.96, 0.15, 0.10)
+layers = 524288
+cast_shadow = 0
+mesh = SubResource("leg_mesh")

@@ -1,0 +1,331 @@
+[gd_scene load_steps=38 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/brake_indicator.tscn" id="brake_hud"]
+[ext_resource type="Script" path="res://scripts/ui/parkour_hud.gd" id="parkour_hud"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="player_script"]
+[ext_resource type="PackedScene" path="res://scenes/first_person_hands.tscn" id="hands"]
+[ext_resource type="Script" path="res://scripts/ui/run_overlay.gd" id="run_overlay"]
+
+[sub_resource type="StandardMaterial3D" id="mat_ground"]
+albedo_color = Color(0.23, 0.20, 0.27, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="mat_wall"]
+albedo_color = Color(0.32, 0.27, 0.33, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="mat_platform"]
+albedo_color = Color(0.43, 0.38, 0.44, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="mat_block"]
+albedo_color = Color(0.55, 0.24, 0.27, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="mesh_Floor"]
+material = SubResource("mat_ground")
+size = Vector3(36, 1, 36)
+
+[sub_resource type="BoxShape3D" id="shape_Floor"]
+size = Vector3(36, 1, 36)
+
+[sub_resource type="BoxMesh" id="mesh_NorthWall"]
+material = SubResource("mat_wall")
+size = Vector3(36, 4, 0.5)
+
+[sub_resource type="BoxShape3D" id="shape_NorthWall"]
+size = Vector3(36, 4, 0.5)
+
+[sub_resource type="BoxMesh" id="mesh_SouthWall"]
+material = SubResource("mat_wall")
+size = Vector3(36, 4, 0.5)
+
+[sub_resource type="BoxShape3D" id="shape_SouthWall"]
+size = Vector3(36, 4, 0.5)
+
+[sub_resource type="BoxMesh" id="mesh_EastWall"]
+material = SubResource("mat_wall")
+size = Vector3(0.5, 4, 36)
+
+[sub_resource type="BoxShape3D" id="shape_EastWall"]
+size = Vector3(0.5, 4, 36)
+
+[sub_resource type="BoxMesh" id="mesh_WestWall"]
+material = SubResource("mat_wall")
+size = Vector3(0.5, 4, 36)
+
+[sub_resource type="BoxShape3D" id="shape_WestWall"]
+size = Vector3(0.5, 4, 36)
+
+[sub_resource type="BoxMesh" id="mesh_StepOne"]
+material = SubResource("mat_platform")
+size = Vector3(3, 0.4, 3)
+
+[sub_resource type="BoxShape3D" id="shape_StepOne"]
+size = Vector3(3, 0.4, 3)
+
+[sub_resource type="BoxMesh" id="mesh_StepTwo"]
+material = SubResource("mat_platform")
+size = Vector3(3, 0.9, 3)
+
+[sub_resource type="BoxShape3D" id="shape_StepTwo"]
+size = Vector3(3, 0.9, 3)
+
+[sub_resource type="BoxMesh" id="mesh_StepThree"]
+material = SubResource("mat_platform")
+size = Vector3(3, 1.6, 3)
+
+[sub_resource type="BoxShape3D" id="shape_StepThree"]
+size = Vector3(3, 1.6, 3)
+
+[sub_resource type="BoxMesh" id="mesh_HighPlatform"]
+material = SubResource("mat_platform")
+size = Vector3(5, 2.4, 4)
+
+[sub_resource type="BoxShape3D" id="shape_HighPlatform"]
+size = Vector3(5, 2.4, 4)
+
+[sub_resource type="BoxMesh" id="mesh_ObstacleOne"]
+material = SubResource("mat_wall")
+size = Vector3(2, 2, 2)
+
+[sub_resource type="BoxShape3D" id="shape_ObstacleOne"]
+size = Vector3(2, 2, 2)
+
+[sub_resource type="BoxMesh" id="mesh_ObstacleTwo"]
+material = SubResource("mat_wall")
+size = Vector3(4, 3, 1)
+
+[sub_resource type="BoxShape3D" id="shape_ObstacleTwo"]
+size = Vector3(4, 3, 1)
+
+[sub_resource type="BoxMesh" id="mesh_ObstacleThree"]
+material = SubResource("mat_wall")
+size = Vector3(1, 1.5, 5)
+
+[sub_resource type="BoxShape3D" id="shape_ObstacleThree"]
+size = Vector3(1, 1.5, 5)
+
+[sub_resource type="BoxMesh" id="mesh_PushableBlock"]
+material = SubResource("mat_block")
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxShape3D" id="shape_PushableBlock"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="CapsuleShape3D" id="player_shape"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="Environment" id="environment"]
+background_mode = 1
+background_color = Color(0.17, 0.15, 0.19, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.72, 0.68, 0.76, 1)
+ambient_light_energy = 0.7
+
+[node name="TestArena" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-55, -30, 0)
+light_energy = 1.0
+shadow_enabled = true
+
+[node name="Floor" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.5, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("mesh_Floor")
+
+[node name="Collision" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("shape_Floor")
+
+[node name="NorthWall" type="StaticBody3D" parent="."]
+position = Vector3(0, 2, -18)
+
+[node name="Mesh" type="MeshInstance3D" parent="NorthWall"]
+mesh = SubResource("mesh_NorthWall")
+
+[node name="Collision" type="CollisionShape3D" parent="NorthWall"]
+shape = SubResource("shape_NorthWall")
+
+[node name="SouthWall" type="StaticBody3D" parent="."]
+position = Vector3(0, 2, 18)
+
+[node name="Mesh" type="MeshInstance3D" parent="SouthWall"]
+mesh = SubResource("mesh_SouthWall")
+
+[node name="Collision" type="CollisionShape3D" parent="SouthWall"]
+shape = SubResource("shape_SouthWall")
+
+[node name="EastWall" type="StaticBody3D" parent="."]
+position = Vector3(18, 2, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="EastWall"]
+mesh = SubResource("mesh_EastWall")
+
+[node name="Collision" type="CollisionShape3D" parent="EastWall"]
+shape = SubResource("shape_EastWall")
+
+[node name="WestWall" type="StaticBody3D" parent="."]
+position = Vector3(-18, 2, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestWall"]
+mesh = SubResource("mesh_WestWall")
+
+[node name="Collision" type="CollisionShape3D" parent="WestWall"]
+shape = SubResource("shape_WestWall")
+
+[node name="StepOne" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.2, 3)
+
+[node name="Mesh" type="MeshInstance3D" parent="StepOne"]
+mesh = SubResource("mesh_StepOne")
+
+[node name="Collision" type="CollisionShape3D" parent="StepOne"]
+shape = SubResource("shape_StepOne")
+
+[node name="StepTwo" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.45, -0.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="StepTwo"]
+mesh = SubResource("mesh_StepTwo")
+
+[node name="Collision" type="CollisionShape3D" parent="StepTwo"]
+shape = SubResource("shape_StepTwo")
+
+[node name="StepThree" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.8, -4)
+
+[node name="Mesh" type="MeshInstance3D" parent="StepThree"]
+mesh = SubResource("mesh_StepThree")
+
+[node name="Collision" type="CollisionShape3D" parent="StepThree"]
+shape = SubResource("shape_StepThree")
+
+[node name="HighPlatform" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.2, -8)
+
+[node name="Mesh" type="MeshInstance3D" parent="HighPlatform"]
+mesh = SubResource("mesh_HighPlatform")
+
+[node name="Collision" type="CollisionShape3D" parent="HighPlatform"]
+shape = SubResource("shape_HighPlatform")
+
+[node name="ObstacleOne" type="StaticBody3D" parent="."]
+position = Vector3(-6, 1, 2)
+
+[node name="Mesh" type="MeshInstance3D" parent="ObstacleOne"]
+mesh = SubResource("mesh_ObstacleOne")
+
+[node name="Collision" type="CollisionShape3D" parent="ObstacleOne"]
+shape = SubResource("shape_ObstacleOne")
+
+[node name="ObstacleTwo" type="StaticBody3D" parent="."]
+position = Vector3(-8, 1.5, -6)
+
+[node name="Mesh" type="MeshInstance3D" parent="ObstacleTwo"]
+mesh = SubResource("mesh_ObstacleTwo")
+
+[node name="Collision" type="CollisionShape3D" parent="ObstacleTwo"]
+shape = SubResource("shape_ObstacleTwo")
+
+[node name="ObstacleThree" type="StaticBody3D" parent="."]
+position = Vector3(7, 0.75, -4)
+
+[node name="Mesh" type="MeshInstance3D" parent="ObstacleThree"]
+mesh = SubResource("mesh_ObstacleThree")
+
+[node name="Collision" type="CollisionShape3D" parent="ObstacleThree"]
+shape = SubResource("shape_ObstacleThree")
+
+[node name="PushableBlock" type="RigidBody3D" parent="."]
+position = Vector3(2, 0.5, 7)
+mass = 2.0
+
+[node name="Mesh" type="MeshInstance3D" parent="PushableBlock"]
+mesh = SubResource("mesh_PushableBlock")
+
+[node name="Collision" type="CollisionShape3D" parent="PushableBlock"]
+shape = SubResource("shape_PushableBlock")
+
+[node name="Player" type="CharacterBody3D" parent="."]
+position = Vector3(0, 1, 10)
+script = ExtResource("player_script")
+
+[node name="Collision" type="CollisionShape3D" parent="Player"]
+shape = SubResource("player_shape")
+
+[node name="Camera3D" type="Camera3D" parent="Player"]
+position = Vector3(0, 0.65, 0)
+current = true
+
+[node name="FirstPersonHands" parent="Player/Camera3D" instance=ExtResource("hands")]
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("parkour_hud")
+
+[node name="RunOverlay" type="Control" parent="HUD" node_paths=PackedStringArray("player")]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("run_overlay")
+player = NodePath("../../Player")
+
+[node name="Crosshair" type="TextureRect" parent="HUD"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Controls" type="Label" parent="HUD"]
+offset_left = 20.0
+offset_top = 18.0
+offset_right = 900.0
+offset_bottom = 72.0
+text = "WASD: move   |   Shift: run   |   Space: jump   |   E: push block
+Click: capture mouse   |   Esc: release mouse   |   F3: debug"
+mouse_filter = 2
+
+[node name="Debug" type="PanelContainer" parent="HUD"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -291.0
+offset_right = -18.0
+offset_top = 18.0
+mouse_filter = 2
+
+[node name="Readout" type="Label" parent="HUD/Debug"]
+mouse_filter = 2
+
+[node name="Stamina" type="ProgressBar" parent="HUD"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -85.0
+offset_right = 85.0
+offset_top = -48.0
+offset_bottom = -38.0
+show_percentage = false
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="HUD/Stamina"]
+anchor_right = 1.0
+offset_top = -22.0
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+text = "СТАМИНА"
+mouse_filter = 2
+
+[node name="BrakeIndicator" parent="HUD" instance=ExtResource("brake_hud")]

@@ -1,0 +1,124 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/brake_indicator.tscn" id="brake_hud"]
+[ext_resource type="Script" path="res://scripts/ui/parkour_hud.gd" id="parkour_hud"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="player_script"]
+[ext_resource type="Script" path="res://scripts/world/procedural_world.gd" id="world_script"]
+[ext_resource type="PackedScene" path="res://scenes/first_person_hands.tscn" id="hands"]
+[ext_resource type="Script" path="res://scripts/ui/run_overlay.gd" id="run_overlay"]
+[ext_resource type="Script" path="res://scripts/world/training_platform.gd" id="training"]
+
+[sub_resource type="CapsuleShape3D" id="player_shape"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="Environment" id="environment"]
+background_mode = 1
+background_color = Color(0.19, 0.16, 0.22, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.74, 0.68, 0.79, 1)
+ambient_light_energy = 0.75
+fog_enabled = true
+fog_light_color = Color(0.19, 0.16, 0.22, 1)
+fog_density = 0.035
+
+[node name="Exploration" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-55, -30, 0)
+light_energy = 1.1
+
+[node name="World" type="Node3D" parent="." node_paths=PackedStringArray("observer", "camera")]
+script = ExtResource("world_script")
+observer = NodePath("../Player")
+camera = NodePath("../Player/Camera3D")
+reserve_spawn = true
+
+[node name="TrainingPlatform" type="Node3D" parent="."]
+script = ExtResource("training")
+
+[node name="Player" type="CharacterBody3D" parent="."]
+position = Vector3(0, 1.52, 13.5)
+script = ExtResource("player_script")
+
+[node name="Collision" type="CollisionShape3D" parent="Player"]
+shape = SubResource("player_shape")
+
+[node name="Camera3D" type="Camera3D" parent="Player"]
+position = Vector3(0, 0.65, 0)
+current = true
+fov = 65.0
+far = 72.0
+
+[node name="FirstPersonHands" parent="Player/Camera3D" instance=ExtResource("hands")]
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("parkour_hud")
+
+[node name="RunOverlay" type="Control" parent="HUD" node_paths=PackedStringArray("player")]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("run_overlay")
+player = NodePath("../../Player")
+
+[node name="Crosshair" type="TextureRect" parent="HUD"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Controls" type="Label" parent="HUD"]
+offset_left = 20.0
+offset_top = 18.0
+offset_right = 900.0
+offset_bottom = 72.0
+text = "EXCESSELER / TRAINING PLATFORM
+WASD: move   |   Shift: run   |   Ctrl: slide   |   S: brake   |   Turn + tap Shift: stop and dash   |   Space: jump
+Ramp + catch walls: right   |   Jump and hold toward wall; Space to kick off
+Cube: left of center   |   Jump toward edge; Space again to climb
+Click: capture mouse   |   Esc: release mouse   |   F3: debug"
+mouse_filter = 2
+
+[node name="Debug" type="PanelContainer" parent="HUD"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -291.0
+offset_right = -18.0
+offset_top = 18.0
+mouse_filter = 2
+
+[node name="Readout" type="Label" parent="HUD/Debug"]
+mouse_filter = 2
+
+[node name="Stamina" type="ProgressBar" parent="HUD"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -85.0
+offset_right = 85.0
+offset_top = -48.0
+offset_bottom = -38.0
+show_percentage = false
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="HUD/Stamina"]
+anchor_right = 1.0
+offset_top = -22.0
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+text = "СТАМИНА"
+mouse_filter = 2
+
+[node name="BrakeIndicator" parent="HUD" instance=ExtResource("brake_hud")]
